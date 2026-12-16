@@ -1,0 +1,10 @@
+arm,rule,protocol,repeats,FN_events,abnormal_released,FNR_mean_pct,FNR_sd_pct,FNR_valid_n
+target_only_SA,B95,Locked first,100,1497,3300,45.36363636363637,4.607876657760421,100
+HZ_to_SA,B95,Locked first,100,1711,3300,51.84848484848486,5.325741737799528,100
+HZ+HB_to_SA,B95,Locked first,100,1395,3300,42.27272727272727,5.048208844407503,100
+target_only_SA,Class-specific reporting gate,Locked first,100,824,3238,25.43627283682206,4.614745492716203,100
+HZ_to_SA,Class-specific reporting gate,Locked first,100,849,3059,27.733833468163276,6.309692220311465,100
+HZ+HB_to_SA,Class-specific reporting gate,Locked first,100,817,3285,24.856832718171706,4.084634396159701,100
+target_only_SA,Class-specific reporting gate,Updated final,100,0,3004,0.0,0.0,100
+HZ_to_SA,Class-specific reporting gate,Updated final,100,0,2908,0.0,0.0,100
+HZ+HB_to_SA,Class-specific reporting gate,Updated final,100,0,2891,0.0,0.0,100

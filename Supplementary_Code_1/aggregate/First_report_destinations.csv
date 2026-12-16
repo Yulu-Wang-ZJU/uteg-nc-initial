@@ -1,0 +1,5 @@
+﻿budget,arm,first_fn,first_abnormal,fn_to_correct,fn_to_fn,fn_to_opposite,fn_to_withheld,new_fn,final_fn,final_abnormal
+60,HZ_to_SA,849,3059,770,0,0,79,0,0,2908
+60,HZ+HB_to_SA,817,3285,733,0,0,84,0,0,2891
+54,HZ_to_SA,914,3100,793,18,0,103,5,23,2888
+54,HZ+HB_to_SA,858,3276,760,0,0,98,22,22,2913

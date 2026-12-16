@@ -1,0 +1,25 @@
+panel,arm,method,R_MAE_mean,R_MAE_sd,K_MAE_mean,K_MAE_sd,MA_MAE_mean,MA_MAE_sd,angle_MAE_mean,angle_MAE_sd,repeats
+mapping,HZ_to_SA,Ridge,1.89,0.06,0.37,0.01,2.44,0.08,3.69,0.09,100
+mapping,HZ_to_SA,Kernel Ridge,1.66,0.03,0.39,0.01,2.73,0.10,3.94,0.08,100
+mapping,HZ_to_SA,Partial least squares,1.77,0.04,0.42,0.01,4.79,0.37,4.34,0.16,100
+mapping,HZ_to_SA,Support-vector regression,1.68,0.03,0.40,0.01,2.83,0.15,4.01,0.09,100
+mapping,HZ_to_SA,Multilayer perceptron,1.73,0.09,0.37,0.02,2.79,0.35,3.84,0.21,100
+mapping,HZ_to_SA,TabTransformer,1.69,0.05,0.38,0.02,2.88,0.18,3.96,0.17,100
+mapping,HZ_to_SA,Hybrid regression,1.90,0.06,0.36,0.01,2.14,0.05,3.58,0.08,100
+mapping,HZ+HB_to_SA,Ridge,1.68,0.03,0.40,0.01,3.41,0.13,3.83,0.09,100
+mapping,HZ+HB_to_SA,Kernel Ridge,1.59,0.03,0.37,0.01,3.27,0.09,3.66,0.08,100
+mapping,HZ+HB_to_SA,Partial least squares,1.75,0.03,0.38,0.01,3.98,0.22,3.77,0.12,100
+mapping,HZ+HB_to_SA,Support-vector regression,1.65,0.03,0.37,0.01,3.69,0.12,3.82,0.10,100
+mapping,HZ+HB_to_SA,Multilayer perceptron,1.60,0.04,0.39,0.02,4.07,0.35,3.76,0.13,100
+mapping,HZ+HB_to_SA,TabTransformer,1.69,0.04,0.39,0.02,4.63,0.29,3.75,0.12,100
+mapping,HZ+HB_to_SA,Hybrid regression,1.67,0.03,0.40,0.01,2.20,0.05,3.80,0.09,100
+calibration,HZ_to_SA,No adaptation,2.87,0.13,1.33,0.07,9.71,0.08,12.00,0.47,100
+calibration,HZ_to_SA,Independent affine,1.82,0.04,0.47,0.01,1.78,0.04,4.93,0.08,100
+calibration,HZ_to_SA,Joint linear,1.82,0.04,0.36,0.01,1.89,0.04,3.59,0.08,100
+calibration,HZ_to_SA,Joint Huber,1.90,0.06,0.36,0.01,1.89,0.04,3.58,0.08,100
+calibration,HZ_to_SA,Asymmetric correction,1.90,0.06,0.36,0.01,2.14,0.05,3.58,0.08,100
+calibration,HZ+HB_to_SA,No adaptation,1.88,0.04,0.73,0.03,5.49,0.11,9.00,0.26,100
+calibration,HZ+HB_to_SA,Independent affine,1.72,0.03,0.39,0.01,2.35,0.06,3.97,0.11,100
+calibration,HZ+HB_to_SA,Joint linear,1.72,0.03,0.40,0.01,2.56,0.06,3.82,0.09,100
+calibration,HZ+HB_to_SA,Joint Huber,1.67,0.03,0.40,0.01,2.56,0.06,3.80,0.09,100
+calibration,HZ+HB_to_SA,Asymmetric correction,1.67,0.03,0.40,0.01,2.20,0.05,3.80,0.09,100
