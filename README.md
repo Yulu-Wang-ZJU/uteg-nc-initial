@@ -18,6 +18,6 @@ For a checkout pinned to the first commit on Windows, use Git with core.autocrlf
 
 Source code is distributed under the Apache License 2.0. Access to individual study records is controlled separately.
 
-## EXP3 comparator
+## EXP3 and EXP4 comparison
 
-For the additional 15-minute EXP3 versus EXP4 comparison, use [the supplementary fitting implementation](Supplementary_Code_1/fit/fitting_core.py) and its [instructions](Supplementary_Code_1/README.md). The legacy optional F3 path in 02_code/fitting_core.py passes three parameters to a four-parameter function and cannot reproduce this comparison.
+The [primary fitting code](02_code/fitting_core.py) and [supplementary implementation](Supplementary_Code_1/fit/fitting_core.py) both fit EXP3 with the shape exponent fixed at one. The main analysis uses EXP4. For Supplementary Fig. S10 and Table S13, see the [instructions](Supplementary_Code_1/README.md) and [aggregate tables 08 to 13](Supplementary_Code_1/aggregate/). Each 15-minute comparison uses 220 of 244 SAHZU test records per repeat.

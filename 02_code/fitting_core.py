@@ -1,4 +1,4 @@
-"""Numerical kernels extracted verbatim from the U-TEG project. No data or runner imports."""
+"""Three-parameter comparator with shape exponent fixed at one. Unchanged F4 parameterisation. No data or runner imports."""
 import time
 import numpy as np
 from scipy.optimize import least_squares
@@ -6,7 +6,14 @@ from scipy.signal import savgol_filter
 
 
 def shape(q,t,family='F4'):
-    t0,b,k,nu=np.asarray(q,float);z=np.maximum(np.asarray(t)-t0,0.);v=np.zeros(len(z));ok=z>0
+    if family == 'F3':
+        t0, b, k = np.asarray(q, float)
+        nu = 1.0
+    elif family == 'F4':
+        t0, b, k, nu = np.asarray(q, float)
+    else:
+        raise ValueError("Select F3 or F4")
+    z=np.maximum(np.asarray(t)-t0,0.);v=np.zeros(len(z));ok=z>0
     power=nu*(np.log(z[ok])-np.log(k))
     v[ok]=b*(-np.expm1(-np.exp(np.minimum(power,700.))))
     return v-np.median(v[:10])
@@ -14,19 +21,27 @@ def shape(q,t,family='F4'):
 
 def fit_simple(y,family):
     t=np.arange(1,len(y)+1.);scale=max(float(y.std()),1e-8);n=len(y);H=np.median(y[-30:]);hit=np.flatnonzero(y>=.05*H);on=float(t[hit[0]]) if len(hit) else 0.;maxon=min(899,n-2.)
-    specs=[(0,120,2),(0,180,4),(0,360,2),(0,600,4),(0,900,5)] if family=='F3' else [(0,300,2),(.5*on,180,2),(on,360,4),(1.5*on,600,2),(0,900,5)]
-    lo=np.array([0,0,0,np.log(.2)]) if family=='F4' else np.array([0,0,np.log(.2)]);hi=np.array([maxon,np.inf,np.log(900),np.log(12)]) if family=='F4' else np.array([np.inf,np.log(900),np.log(12)])
-    def unpack(v):return np.array([v[0],v[1],np.exp(v[2]),np.exp(v[3])]) if family=='F4' else np.array([v[0],np.exp(v[1]),np.exp(v[2])])
-    def pack(q):return np.array([q[0],q[1],np.log(q[2]),np.log(q[3])]) if family=='F4' else np.array([q[0],np.log(q[1]),np.log(q[2])])
+    if family not in ("F3", "F4"):
+        raise ValueError("Select F3 or F4")
+    # Same starting delays and time constants. F3 holds the shape exponent at one.
+    specs=[(0,300,2),(.5*on,180,2),(on,360,4),(1.5*on,600,2),(0,900,5)]
+    lo=np.array([0,0,0,np.log(.2)])
+    hi=np.array([maxon,np.inf,np.log(900),np.log(12)])
+    if family=='F3':
+        lo,hi=lo[:3],hi[:3]
+    def unpack(v):
+        return np.array([v[0],v[1],np.exp(v[2]),np.exp(v[3])]) if family=='F4' else np.array([v[0],v[1],np.exp(v[2])])
+    def pack(q):
+        return np.array([q[0],q[1],np.log(q[2]),np.log(q[3])]) if family=='F4' else np.array([q[0],q[1],np.log(q[2])])
     logs=[];best=np.inf;bestq=None;selected=None
     for si,(t0,k,nu) in enumerate(specs):
-        t0=min(t0,maxon);q=np.array([t0,1.,k,nu] if family=='F4' else [1.,k,nu]);basis=shape(q,t,family);B=max(0.,float(basis@y/max(basis@basis,1e-20)));q[1 if family=='F4' else 0]=B;v=np.minimum(np.maximum(pack(q),lo+1e-10),hi-1e-10);q=unpack(v);sse=float(np.square(shape(q,t,family)-y).sum())
+        t0=min(t0,maxon);q=np.array([t0,1.,k,nu] if family=='F4' else [t0,1.,k]);basis=shape(q,t,family);B=max(0.,float(basis@y/max(basis@basis,1e-20)));q[1]=B;v=np.minimum(np.maximum(pack(q),lo+1e-10),hi-1e-10);q=unpack(v);sse=float(np.square(shape(q,t,family)-y).sum())
         if sse<best:best=sse;bestq=q;selected=-(si+1)
         calls=0;begin=time.time()
         def residual(v):
             nonlocal calls
             calls+=1
-            if calls>2000:raise RuntimeError('residual cap')
+            if family == 'F4' and calls>2000:raise RuntimeError('residual cap')
             return (shape(unpack(v),t,family)-y)/scale
         try:
             sol=least_squares(residual,v,bounds=(lo,hi),method='trf',max_nfev=300,ftol=1e-8,xtol=1e-8,gtol=1e-8,x_scale='jac');q=unpack(sol.x);sse=float(np.square(shape(q,t,family)-y).sum());row=dict(start=si,success=bool(sol.success),status=int(sol.status),message=sol.message,nfev=int(sol.nfev),calls=calls,sse=sse,active_mask=sol.active_mask,seconds=time.time()-begin)
